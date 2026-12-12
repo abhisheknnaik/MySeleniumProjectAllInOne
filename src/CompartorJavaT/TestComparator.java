@@ -20,7 +20,6 @@ public class TestComparator {
 		for (Student st : al) {
 			System.out.println(st.rollno + " " + st.name + " " + st.age);
 		}
-
 		System.out.println("sorting by Age");
 		// Using AgeComparator to sort the elements
 		Collections.sort(al, new AgeComparator());

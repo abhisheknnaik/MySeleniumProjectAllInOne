@@ -33,8 +33,8 @@ public class AllBasicPrograms {
 	 * @throws ParseException
 	 */
 	public static void main(String[] args) throws IOException, ParseException {
-		dateBetween2Date();
-//		fibonasis();
+//		dateBetween2Date();
+	fibonasis();
 //		factorial();
 //		bubbleSort();
 //		swapTwoNum();

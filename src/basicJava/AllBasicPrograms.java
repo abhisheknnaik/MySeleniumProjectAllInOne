@@ -73,7 +73,6 @@ public class AllBasicPrograms {
 			a = b;
 			b = temp;
 		}
-
 	}
 
 	public static void readConfigFile() throws IOException {

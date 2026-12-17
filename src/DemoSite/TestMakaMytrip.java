@@ -15,6 +15,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxProfile;
 import org.openqa.selenium.ie.InternetExplorerDriver;
+import org.openqa.selenium.ie.InternetExplorerOptions;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.remote.DesiredCapabilities;
 import org.openqa.selenium.remote.RemoteWebDriver;
@@ -44,16 +45,13 @@ public class TestMakaMytrip {
 
 		URL url = new URL("http", "localhost", 4444, "/wd/hub");
 
-		DesiredCapabilities capabilities = DesiredCapabilities
-				.internetExplorer();
+		InternetExplorerOptions options = new InternetExplorerOptions();
+		// Attach to Microsoft Edge
+		options.attachToEdgeChrome();
 
-		System.out.println("1");
+		// Launch Edge in IE compatibility mode
+		WebDriver driver = new InternetExplorerDriver(options);
 
-		capabilities.setJavascriptEnabled(true);
-
-		System.out.println("2");
-
-		WebDriver driver = new RemoteWebDriver(url, capabilities);
 
 		System.out.println("4");
 
@@ -109,12 +107,19 @@ public class TestMakaMytrip {
 	}
 
 	public static void bookTicket() throws InterruptedException {
-		WebDriver driver = new FirefoxDriver();
+
 		// -----------------
 		// Book flight
 		// -----------------
+		// Configure IE options
+		InternetExplorerOptions options =
+				new InternetExplorerOptions();
 
-		driver.manage().timeouts().implicitlyWait(20, TimeUnit.SECONDS);
+		// Attach to Microsoft Edge
+		options.attachToEdgeChrome();
+
+		// Launch Edge in IE compatibility mode
+		WebDriver driver = new InternetExplorerDriver(options);
 
 		// And now use this to visit Google
 		driver.get("http://www.makemytrip.com/");
@@ -180,11 +185,15 @@ public class TestMakaMytrip {
 	}
 
 	public static void setBrowserLanguage() {
-		FirefoxProfile profile = new FirefoxProfile();
-		profile.setPreference("intl.accept_languages", "ja");
-		profile.setAcceptUntrustedCertificates(true);
+		// Configure IE options
+		InternetExplorerOptions options =
+				new InternetExplorerOptions();
 
-		WebDriver driver = new FirefoxDriver(profile);
+		// Attach to Microsoft Edge
+		options.attachToEdgeChrome();
+
+		// Launch Edge in IE compatibility mode
+		WebDriver driver = new InternetExplorerDriver(options);
 		driver.get("http://www.makemytrip.com/");
 
 		JavascriptExecutor js = (JavascriptExecutor) driver;

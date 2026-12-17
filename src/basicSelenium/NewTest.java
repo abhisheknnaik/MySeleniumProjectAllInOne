@@ -7,25 +7,26 @@ import java.net.URL;
 
 import junit.framework.Assert;
 
-//import org.apache.pdfbox.cos.COSDocument;
-//import org.apache.pdfbox.io.RandomAccessRead;
-//import org.apache.pdfbox.pdfparser.PDFParser;
-//import org.apache.pdfbox.pdmodel.PDDocument;
-//import org.apache.pdfbox.text.PDFTextStripper;
+
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
+
+
 
 public class NewTest {
 WebDriver driver;
 	
 	@BeforeClass
 	public void setUp() {
-		driver = new FirefoxDriver();
+
+
+		WebDriver driver = new FirefoxDriver();
 	}
 	
 	/**

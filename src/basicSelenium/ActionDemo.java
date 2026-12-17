@@ -15,7 +15,7 @@ public class ActionDemo {
 	@Test
 	public void dragAndDrop() {
 		WebDriver driver = new FirefoxDriver();
-		driver.get("http://jqueryui.com/droppable/");
+		driver.get("https://jqueryui.com/droppable/");
 		driver.manage().window().maximize();
 		driver.switchTo().frame(driver.findElement(By.className("demo-frame")));
 		WebElement source = driver.findElement(By.id("draggable"));
@@ -31,7 +31,7 @@ public class ActionDemo {
 		WebDriver driver = new FirefoxDriver();
 		driver.get("http://store.demoqa.com/");
 		driver.manage().window().maximize();
-		driver.manage().timeouts().implicitlyWait(10, TimeUnit.SECONDS);
+		//driver.manage().timeouts().implicitlyWait(10, TimeUnit.SECONDS);
 		Actions action = new Actions(driver);
 		WebElement productCategoryLink = driver.findElement(By
 				.linkText("Product Category"));
@@ -45,9 +45,7 @@ public class ActionDemo {
 	public void keyEvent()
 	{
 		WebDriver driver = new FirefoxDriver();
-		driver.get("http://newtours.demoaut.com/");
-		driver.manage().window().maximize();
-		driver.manage().timeouts().implicitlyWait(10, TimeUnit.SECONDS);
+
 		Actions action = new Actions(driver);
 		WebElement userName=driver.findElement(By.name("userName"));
 		action.moveToElement(userName).click().keyDown(Keys.SHIFT).sendKeys("admin").

@@ -25,7 +25,7 @@ public class LocalHTMLFile {
 	public void setUp() throws Exception {
 		driver = new FirefoxDriver();
 		baseUrl = "G:\\DemoSite\\OnlineBookingForm.htm";
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		//driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 	}
 
 	public enum Month {

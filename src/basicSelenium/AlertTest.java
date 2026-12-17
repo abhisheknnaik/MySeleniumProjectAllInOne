@@ -24,9 +24,9 @@ public class AlertTest {
 		alert.accept();
 		System.out.println(driver.findElement(By.id("label")).getText());
 		driver.findElement(By.id("tryBtn")).click();
+
 		// switch to alert
 		alert = driver.switchTo().alert();
-
 		alert.dismiss();
 		System.out.println(driver.findElement(By.id("label")).getText());
 		driver.close();

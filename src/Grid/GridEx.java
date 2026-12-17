@@ -7,6 +7,8 @@ import java.net.URL;
 import org.junit.Assert;
 import org.openqa.selenium.Platform;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.ie.InternetExplorerDriver;
+import org.openqa.selenium.ie.InternetExplorerOptions;
 import org.openqa.selenium.remote.DesiredCapabilities;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.testng.annotations.AfterTest;
@@ -36,10 +38,15 @@ public class GridEx {
 		nodeUrl = "http://192.168.43.185:5566/wd/hub";// here ip address
 														// 192.168.223.1 is ip
 														// address of node
-		DesiredCapabilities capability = new DesiredCapabilities().firefox();
-		capability.setBrowserName("firefox");
-		capability.setPlatform(Platform.VISTA);
-		driver = new RemoteWebDriver(new URL(nodeUrl), capability);
+		// Configure IE options
+		InternetExplorerOptions options =
+				new InternetExplorerOptions();
+
+		// Attach to Microsoft Edge
+		options.attachToEdgeChrome();
+
+		// Launch Edge in IE compatibility mode
+		WebDriver driver = new InternetExplorerDriver(options);
 	}
 
 	private void sleep(int i) {

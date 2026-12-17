@@ -20,7 +20,7 @@ public class AllbasicProgramCollection {
 		// RemoveDuplicateFromList();
 		// sortList();
 		// sortMapByKey();
-		 sortMapWithValueJava8();
+		// sortMapWithValueJava8();
 		// sortMapWithValues();
 		// countCharOccurnceInString();
 		// removeDuplicateCharFromString();
@@ -157,14 +157,28 @@ public class AllbasicProgramCollection {
 		String str = "Red kayak is owned by Anna and her dad";
 		String[] strArr = str.toLowerCase().split(" ");
 		List<String> list = new ArrayList<String>();
+
 		for (String s : strArr) {
 			if (isStringPalindrom(s)) {
 				list.add(s);
 			}
 		}
+		String biggestPalindrom =list.get(0);
+		String smallest =list.get(0);
+		for(String s : list) {
+
+				if (s.length() > biggestPalindrom.length()) {
+					biggestPalindrom = s;
+				}
+
+				if (s.length() < smallest.length()) {
+					smallest = s;
+				}
+
+		}
 		System.out.println(list);
-		System.out.println("Highest " + getHigheststr(list));
-		System.out.println("Lowest " + getLoweststr(list));
+		System.out.println("Highest " +biggestPalindrom);
+		System.out.println("Lowest " + smallest);
 	}
 
 	public static Boolean isStringPalindrom(String s) {
@@ -177,27 +191,27 @@ public class AllbasicProgramCollection {
 		return isPalindrom;
 	}
 
-	public static String getHigheststr(List<String> str) {
-		String highest = str.get(0);
-
-		for (String s : str) {
-			if (s.length() > highest.length()) {
-				highest = s;
-			}
-		}
-		return highest;
-	}
-
-	public static String getLoweststr(List<String> str) {
-		String lowest = str.get(0);
-
-		for (String s : str) {
-			if (s.length() < lowest.length()) {
-				lowest = s;
-			}
-		}
-		return lowest;
-	}
+//	public static String getHigheststr(List<String> str) {
+//		String highest = str.get(0);
+//
+//		for (String s : str) {
+//			if (s.length() > highest.length()) {
+//				highest = s;
+//			}
+//		}
+//		return highest;
+//	}
+//
+//	public static String getLoweststr(List<String> str) {
+//		String lowest = str.get(0);
+//
+//		for (String s : str) {
+//			if (s.length() < lowest.length()) {
+//				lowest = s;
+//			}
+//		}
+//		return lowest;
+//	}
 
 	public static void sortMapWithValueJava8() {
 
